@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XYZ Restaurant — Where Every Bite Tells a Story</title>
+<meta name="description" content="XYZ Restaurant — Authentic flavors, warm hospitality, and unforgettable dining. Reserve your table today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #EDD98A;
+    --gold-dark: #8A6B28;
+    --charcoal: #1A1A18;
+    --charcoal-soft: #2D2D2A;
+    --cream: #FAF7F0;
+    --cream-dark: #F0EBE0;
+    --text-dark: #1A1A18;
+    --text-mid: #4A4A44;
+    --text-light: #8A8A80;
+    --white: #FFFFFF;
+    --red-accent: #C0392B;
+    --green-fresh: #2E7D32;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(26, 26, 24, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--white); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--charcoal) !important;
+    padding: 0.5rem 1.25rem !important;
+    border-radius: 2px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--charcoal) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: var(--charcoal);
+    padding: 1.5rem 5vw;
+    z-index: 999;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .mobile-menu.open { display: block; }
+
+  .mobile-menu a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 0.875rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0D0D0B 0%, #1A1A18 60%, #2A200E 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 40%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    max-width: 800px;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    padding: 0.875rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.875rem 2rem;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5vw; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  .section-desc {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    max-width: 540px;
+    line-height: 1.75;
+  }
+
+  .divider-line {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1.25rem 0;
+  }
+
+  /* ── NOTICE BANNER ── */
+  .notice-banner {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    padding: 0.7rem 5vw;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+    z-index: 998;
+    margin-top: 72px;
+  }
+
+  .notice-banner strong { color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    scroll-margin-top: 72px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #2A200E, #4A3520);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-img-decor {
+    width: 80%;
+    height: 80%;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .chef-icon {
+    font-size: 5rem;
+    opacity: 0.4;
+  }
+
+  .about-float-card {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    background: var(--gold);
+    padding: 1.25rem 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .about-float-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    color: var(--charcoal);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .about-float-card .lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    margin-top: 0.25rem;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .about-feature {
+    padding: 1rem;
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    background: var(--cream);
+  }
+
+  .about-feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .about-feature h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .about-feature p {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ── MENU ── */
+  #menu {
+    background: var(--cream);
+    scroll-margin-top: 72px;
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .menu-tab {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #D4CEC4;
+    background: var(--white);
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--charcoal);
+    color: var(--gold);
+    border-color: var(--charcoal);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border: 1px solid #E8E2D8;
+    border-radius: 4px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .menu-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .menu-card-emoji {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    border-radius: 4px;
+  }
+
+  .menu-card-body { flex: 1; }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .menu-card-desc {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.55;
+    margin-bottom: 0.6rem;
+  }
+
+  .menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-card-price {
+    font-weight: 700;
+    color: var(--gold-dark);
+    font-size: 1.05rem;
+  }
+
+  .menu-card-badges { display: flex; gap: 0.35rem; }
+
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-veg { background: #E8F5E9; color: #2E7D32; }
+  .badge-spicy { background: #FEEBE8; color: #C0392B; }
+  .badge-new { background: #FFF8E1; color: #8A6B28; }
+  .badge-chef { background: #EDE7F6; color: #512DA8; }
+
+  .menu-note {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .menu-note a { color: var(--gold-dark); text-decoration: none; font-weight: 600; }
+
+  .menu-section-hidden { display: none; }
+
+  /* ── SPECIALS ── */
+  #specials {
+    background: var(--charcoal);
+    padding: 80px 5vw;
+    scroll-margin-top: 72px;
+  }
+
+  .specials-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .specials-text .section-title { color: var(--white); }
+  .specials-text .section-desc { color: rgba(255,255,255,0.55); }
+
+  .specials-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .special-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .special-item:hover { border-color: rgba(201,168,76,0.5); }
+
+  .special-day {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 48px;
+  }
+
+  .special-name {
+    flex: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  .special-name small {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    font-style: normal;
+    margin-top: 2px;
+  }
+
+  .special-discount {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--gold);
+    color: var(--charcoal);
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── GALLERY ── */
+  #gallery {
+    background: var(--white);
+    scroll-margin-top: 72px;
+  }
+
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 180px);
+    gap: 8px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3D2B1A, #1A1208);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+  }
+
+  .gallery-item:nth-child(1) { grid-column: span 3; grid-row: span 2; font-size: 4rem; }
+  .gallery-item:nth-child(2) { grid-column: span 2; }
+  .gallery-item:nth-child(3) { grid-column: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .gallery-item:nth-child(5) { grid-column: span 2; }
+  .gallery-item:nth-child(6) { grid-column: span 1; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay-text {
+    font-size: 0.75rem;
+    color: var(--white);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESERVATIONS ── */
+  #reserve {
+    background: var(--cream);
+    scroll-margin-top: 72px;
+  }
+
+  .reserve-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reserve-info {}
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .hours-item {
+    padding: 0.75rem 1rem;
+    background: var(--white);
+    border-radius: 4px;
+    border: 1px solid #E8E2D8;
+  }
+
+  .hours-day {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .hours-time {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .hours-closed { color: var(--red-accent) !important; }
+
+  .contact-list {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+  }
+
+  .contact-list li span.icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid #E8E2D8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .reserve-form {
+    background: var(--white);
+    border: 1px solid #E8E2D8;
+    border-radius: 6px;
+    padding: 2rem;
+  }
+
+  .reserve-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .form-sub {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.7rem 0.875rem;
+    border: 1px solid #D8D2C8;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--white);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--charcoal);
+    color: var(--gold);
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  .form-success {
+    display: none;
+    background: #E8F5E9;
+    border: 1px solid #4CAF50;
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    color: var(--green-fresh);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: var(--white);
+    scroll-margin-top: 72px;
+  }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .reviews-aggregate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .agg-score {
+    text-align: center;
+  }
+
+  .agg-score .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+
+  .stars {
+    color: #F59E0B;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+
+  .agg-score .cnt {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+  }
+
+  .agg-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 200px;
+  }
+
+  .agg-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-mid);
+  }
+
+  .agg-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #F0EBE0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .agg-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    background: var(--cream);
+    border: 1px solid #E8E2D8;
+    border-radius: 6px;
+    padding: 1.25rem;
+    transition: transform 0.2s;
+  }
+
+  .review-card:hover { transform: translateY(-2px); }
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+  .reviewer-meta { font-size: 0.75rem; color: var(--text-light); }
+
+  .review-stars { color: #F59E0B; font-size: 0.9rem; }
+
+  .review-text {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .review-platform {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── ORDER ONLINE BANNER ── */
+  .order-banner {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    padding: 60px 5vw;
+    text-align: center;
+  }
+
+  .order-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+  }
+
+  .order-banner p {
+    color: rgba(26,26,24,0.65);
+    font-size: 1rem;
+    margin-bottom: 1.75rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .order-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .order-btn {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 0.8rem 1.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .order-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+  /* ── MAP ── */
+  #find-us {
+    background: var(--cream);
+    scroll-margin-top: 72px;
+    padding: 80px 5vw;
+  }
+
+  .findus-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .map-container {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #E8E2D8;
+    background: #E8E2D8;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .map-pin { font-size: 3rem; }
+
+  .map-placeholder-text {
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .map-placeholder-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .map-placeholder-text p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .map-directions-btn {
+    margin-top: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--charcoal);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+
+  .map-directions-btn:hover { background: var(--gold-dark); }
+
+  .parking-info {
+    margin-top: 1.25rem;
+  }
+
+  .parking-info h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .parking-info ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .parking-info li {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .parking-info li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dark);
+    font-size: 0.75rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 5vw 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .footer-brand .logo span { color: var(--white); font-style: italic; }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+    max-width: 240px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-col li a, .footer-col li {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+    line-height: 1.5;
+  }
+
+  .footer-col li a:hover { color: var(--white); }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-bottom-links a {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ── FLOATING ACTIONS ── */
+  .float-actions {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 900;
+  }
+
+  .float-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    border-radius: 28px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .float-btn:hover { transform: translateY(-2px); }
+
+  .float-call {
+    background: var(--green-fresh);
+    color: var(--white);
+  }
+
+  .float-whatsapp {
+    background: #25D366;
+    color: var(--white);
+  }
+
+  /* ── DIETARY FILTER ── */
+  .dietary-filters {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .diet-filter {
+    padding: 0.3rem 0.875rem;
+    border: 1px solid #D8D2C8;
+    background: transparent;
+    color: var(--text-mid);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .diet-filter.active {
+    background: var(--green-fresh);
+    color: var(--white);
+    border-color: var(--green-fresh);
+  }
+
+  .diet-filter[data-filter="spicy"].active {
+    background: var(--red-accent);
+    border-color: var(--red-accent);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-main { aspect-ratio: 16/7; }
+    .about-float-card { bottom: -16px; right: 0; }
+
+    .specials-inner { grid-template-columns: 1fr; }
+
+    .reserve-inner { grid-template-columns: 1fr; }
+
+    .findus-inner { grid-template-columns: 1fr; }
+
+    .footer-top { grid-template-columns: 1fr 1fr; }
+
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+
+    .gallery-item { aspect-ratio: 1; }
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(2),
+    .gallery-item:nth-child(3),
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(5),
+    .gallery-item:nth-child(6) {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5vw; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .float-actions { bottom: 1rem; right: 1rem; }
+    .float-btn span.label { display: none; }
+    .float-btn { padding: 0.7rem; border-radius: 50%; width: 48px; height: 48px; justify-content: center; }
+    .about-features { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 120px 120px; }
+    .gallery-item:nth-child(1) { grid-column: span 3; }
+    .gallery-item:nth-child(2) { grid-column: span 1; }
+    .gallery-item:nth-child(3) { grid-column: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item:nth-child(6) { grid-column: span 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">XYZ <span>Restaurant</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Daily Specials</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#find-us">Find Us</a></li>
+    <li><a href="#reserve" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobileMenu()">Our Story</a>
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#specials" onclick="closeMobileMenu()">Daily Specials</a>
+  <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#find-us" onclick="closeMobileMenu()">Find Us</a>
+  <a href="#reserve" onclick="closeMobileMenu()" style="color: var(--gold); font-weight: 700;">Reserve a Table →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div style="position: relative; z-index: 1;">
+    <div class="hero-badge">Est. 2008 · Authentic Flavors</div>
+    <h1 class="hero-title">Where Every Meal Becomes a<br><em>Memory</em></h1>
+    <p class="hero-sub">From farm-fresh ingredients to heirloom recipes passed down three generations — experience cuisine that warms the soul.</p>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn-primary">Book a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Years Serving</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.8★</div>
+        <div class="hero-stat-label">Google Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2,400+</div>
+        <div class="hero-stat-label">Happy Guests</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">60+</div>
+        <div class="hero-stat-label">Menu Items</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- NOTICE BANNER -->
+<div class="notice-banner">
+  🎉 <strong>Weekend Brunch Special</strong> — Every Saturday & Sunday, 11AM–3PM. Bottomless mimosas + 3-course brunch for ₹849.
+  <strong><a href="#reserve" style="color: var(--gold-light); text-decoration: none; margin-left: 8px;">Reserve now →</a></strong>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-main">
+        <div class="about-img-decor">
+          <div class="chef-icon">👨‍🍳</div>
+          <p style="color: rgba(255,255,255,0.25); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">Head Chef Rajan Sharma</p>
+        </div>
+      </div>
+      <div class="about-float-card">
+        <div class="num">15</div>
+        <div class="lbl">Years of<br>Excellence</div>
+      </div>
+    </div>
+    <div class="about-content fade-in">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">Cooked with <em>passion,</em><br>served with love</h2>
+      <div class="divider-line"></div>
+      <p class="section-desc">In 2008, Chef Rajan Sharma opened XYZ with a single belief: great food comes from honest ingredients and genuine care. What started as a 20-seat neighbourhood eatery has grown into the heart of this community — yet the recipes remain unchanged.</p>
+      <p class="section-desc" style="margin-top: 1rem;">Every dish on our menu carries a story — whether it's the slow-cooked biryani that takes 8 hours to prepare, or the dessert inspired by Chef's grandmother's secret recipe from Rajasthan.</p>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🌿</div>
+          <h4>Farm to Table</h4>
+          <p>Vegetables sourced fresh daily from local farms within 50km.</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">👨‍🍳</div>
+          <h4>Expert Chefs</h4>
+          <p>Our kitchen team brings 40+ combined years of culinary craft.</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🏆</div>
+          <h4>Award Winning</h4>
+          <p>Best Restaurant in City — Times Food Awards 2022 & 2023.</p>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">♿</div>
+          <h4>Fully Accessible</h4>
+          <p>Wheelchair friendly. Private dining rooms available on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header fade-in">
+    <p class="section-eyebrow">Our Menu</p>
+    <h2 class="section-title">Something for <em>everyone</em></h2>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">Hover over any dish to add to your enquiry. Full menu PDF available on request.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab('starters', this)">Starters</button>
+    <button class="menu-tab" onclick="switchTab('mains', this)">Mains</button>
+    <button class="menu-tab" onclick="switchTab('breads', this)">Breads & Rice</button>
+    <button class="menu-tab" onclick="switchTab('desserts', this)">Desserts</button>
+    <button class="menu-tab" onclick="switchTab('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="dietary-filters">
+    <button class="diet-filter" data-filter="all" onclick="filterDiet('all', this)">All Items</button>
+    <button class="diet-filter" data-filter="veg" onclick="filterDiet('veg', this)">🌿 Veg Only</button>
+    <button class="diet-filter" data-filter="spicy" onclick="filterDiet('spicy', this)">🌶 Spicy</button>
+    <button class="diet-filter" data-filter="chef" onclick="filterDiet('chef', this)">👨‍🍳 Chef's Pick</button>
+  </div>
+
+  <!-- STARTERS -->
+  <div id="tab-starters" class="menu-grid">
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🥙</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Paneer Tikka</div>
+        <div class="menu-card-desc">Smoked cottage cheese marinated in yogurt and spices, grilled in tandoor. Served with mint chutney.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹320</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-chef">Chef's Pick</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="spicy">
+      <div class="menu-card-emoji">🍗</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Chicken Malai Kebab</div>
+        <div class="menu-card-desc">Tender chicken pieces in cream and cashew marinade, slow-grilled to perfection. Four-piece serving.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹420</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-spicy">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🥗</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Kachumber Chaat</div>
+        <div class="menu-card-desc">Fresh diced cucumber, tomato, onion tossed with chaat masala and roasted cumin. Light and refreshing.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹180</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-new">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="spicy chef">
+      <div class="menu-card-emoji">🦐</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Masala Prawn Fry</div>
+        <div class="menu-card-desc">Tiger prawns tossed in coastal masala blend with curry leaves and coconut oil. Regional specialty.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹580</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-spicy">Hot</span>
+            <span class="badge badge-chef">Chef's Pick</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🧅</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Crispy Onion Rings</div>
+        <div class="menu-card-desc">Beer-battered sweet onion rings, golden fried. Served with chipotle aioli dip. Great for sharing.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹220</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="chef">
+      <div class="menu-card-emoji">🥩</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Seekh Kebab Platter</div>
+        <div class="menu-card-desc">Minced lamb with aromatic herbs, char-grilled on skewers. Paired with laccha paratha and raita.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹490</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-chef">Chef's Pick</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAINS -->
+  <div id="tab-mains" class="menu-grid menu-section-hidden">
+    <div class="menu-card" data-tags="spicy chef">
+      <div class="menu-card-emoji">🍛</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Dum Biryani (8hr slow cook)</div>
+        <div class="menu-card-desc">Fragrant basmati rice layered with saffron, whole spices, and caramelized onions. Available in veg / chicken / mutton.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹480 onwards</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-chef">Signature</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🧆</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Dal Makhani</div>
+        <div class="menu-card-desc">Black lentils simmered overnight in tomato-butter gravy. Cream-finished. Our best-seller since 2008.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹320</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-chef">Best Seller</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="spicy">
+      <div class="menu-card-emoji">🍖</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Mutton Rogan Josh</div>
+        <div class="menu-card-desc">Kashmiri-style slow-braised mutton in whole spice gravy. Bone-in pieces, deeply aromatic. Serves 1–2.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹620</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-spicy">Spicy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🥘</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Palak Paneer</div>
+        <div class="menu-card-desc">Fresh spinach puree with hand-pressed cottage cheese cubes, ginger and garlic. Mild and nutrient-rich.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹340</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="chef">
+      <div class="menu-card-emoji">🍗</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Butter Chicken</div>
+        <div class="menu-card-desc">Tandoori chicken in silky tomato-cream gravy. Three decades of perfecting this recipe. Mild heat.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹420</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-chef">Classic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg new">
+      <div class="menu-card-emoji">🫕</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Chettinadu Veg Curry</div>
+        <div class="menu-card-desc">South Indian spice blend with seasonal vegetables. Coconut milk base with kalpasi and marathi mokku.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹360</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-new">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREADS & RICE -->
+  <div id="tab-breads" class="menu-grid menu-section-hidden">
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🫓</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Garlic Naan</div>
+        <div class="menu-card-desc">Fresh garlic and herb butter brushed on tandoor-baked bread. Crisp outside, soft inside.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹80</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🍚</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Jeera Rice</div>
+        <div class="menu-card-desc">Basmati rice tempered with whole cumin, ghee and a hint of bay leaf. Light and aromatic.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹160</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🧀</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cheese Kulcha</div>
+        <div class="menu-card-desc">Stuffed flatbread with molten cheese, onion and chilli. Baked in traditional clay oven. Kids favourite.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹130</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-new">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div id="tab-desserts" class="menu-grid menu-section-hidden">
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🍮</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Gulab Jamun (warm)</div>
+        <div class="menu-card-desc">Soft milk-solid dumplings soaked in rose-cardamom syrup. Served with a scoop of vanilla bean ice cream.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹180</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-chef">Classic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🍨</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Matka Kulfi</div>
+        <div class="menu-card-desc">Grandma's recipe — slow-frozen flavoured milk with pistachios, served in earthen matka pots.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹160</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-chef">Signature</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg new">
+      <div class="menu-card-emoji">🫙</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Mishti Doi Panna Cotta</div>
+        <div class="menu-card-desc">East meets West — Bengali sweetened curd set with vanilla bean. Topped with strawberry compote.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹220</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-new">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRINKS -->
+  <div id="tab-drinks" class="menu-grid menu-section-hidden">
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">🥭</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Alphonso Mango Lassi</div>
+        <div class="menu-card-desc">Real Ratnagiri Alphonso pulp blended with thick curd, cardamom and honey. Seasonal.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹180</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg chef">
+      <div class="menu-card-emoji">🍹</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">House Mocktail</div>
+        <div class="menu-card-desc">Seasonal fruit muddle, jaljeera, black salt and sparkling water. Our bartender's rotating creation.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹220</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+            <span class="badge badge-chef">Featured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-tags="veg">
+      <div class="menu-card-emoji">☕</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Filter Coffee</div>
+        <div class="menu-card-desc">Traditional South Indian filter coffee — strong decoction with frothy milk. Served in steel tumbler-davara.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price">₹80</div>
+          <div class="menu-card-badges">
+            <span class="badge badge-veg">Veg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="menu-note">All prices are inclusive of taxes. For allergies or special dietary needs, <a href="tel:+911234567890">call us</a> before visiting. Full menu PDF: <a href="#">Download here</a></p>
+</section>
+
+<!-- DAILY SPECIALS -->
+<section id="specials">
+  <div class="specials-inner">
+    <div class="specials-text fade-in">
+      <p class="section-eyebrow" style="color: var(--gold);">Daily Specials</p>
+      <h2 class="section-title">A reason to visit <em>every day</em></h2>
+      <div class="divider-line"></div>
+      <p class="section-desc">We believe regulars deserve rewards. Every day of the week brings a different reason to join us — from family lunch deals to couple's dinners.</p>
+      <a href="#reserve" class="btn-primary" style="margin-top: 2rem; display: inline-block;">Grab Today's Deal</a>
+    </div>
+    <div class="specials-list fade-in">
+      <div class="special-item">
+        <div class="special-day">Mon</div>
+        <div class="special-name">
+          Unlimited Thali Monday
+          <small>All-you-can-eat vegetarian thali • Lunch only</small>
+        </div>
+        <div class="special-discount">₹299</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Tue</div>
+        <div class="special-name">
+          Two for Tuesday
+          <small>Buy one main, get one starter free</small>
+        </div>
+        <div class="special-discount">BOGO</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Wed</div>
+        <div class="special-name">
+          Kids Eat Free
+          <small>One free kids meal per adult main • Dine-in only</small>
+        </div>
+        <div class="special-discount">FREE</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Thu</div>
+        <div class="special-name">
+          Biryani Thursday
+          <small>20% off all biryani orders, dine-in and takeaway</small>
+        </div>
+        <div class="special-discount">20% OFF</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Fri</div>
+        <div class="special-name">
+          Date Night Set Menu
+          <small>3-course dinner for two + mocktails included</small>
+        </div>
+        <div class="special-discount">₹1,299</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Sat</div>
+        <div class="special-name">
+          Weekend Brunch Special
+          <small>3 courses + bottomless drinks • 11AM to 3PM</small>
+        </div>
+        <div class="special-discount">₹849</div>
+      </div>
+      <div class="special-item">
+        <div class="special-day">Sun</div>
+        <div class="special-name">
+          Family Feast Sunday
+          <small>Serves 4 — 4 mains + 4 breads + dessert platter</small>
+        </div>
+        <div class="special-discount">₹1,999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header fade-in">
+    <p class="section-eyebrow">Our Space</p>
+    <h2 class="section-title">A place that <em>feels like home</em></h2>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item" style="background: linear-gradient(135deg,#3D1A0A,#6B3A1F);">
+      🍛
+      <div class="gallery-overlay"><span class="gallery-overlay-text">The Dum Biryani Experience</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#1A2D1A,#2E5C2E);">
+      🌿
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Farm-fresh ingredients</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#1A1A2D,#2E2E5C);">
+      🕯️
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Intimate dining</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#2D1A1A,#5C2E2E);">
+      🔥
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Live tandoor station</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#1A2A2D,#1E4D55);">
+      🍹
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Craft mocktail bar</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#2D2A1A,#5C4A1E);">
+      🎂
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Private celebrations</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER ONLINE -->
+<div class="order-banner">
+  <h2>Can't make it in? We come to you.</h2>
+  <p>Enjoy the same XYZ Restaurant quality at home. Order through your favourite platform — we deliver within 5km.</p>
+  <div class="order-options">
+    <a href="#" class="order-btn">🛵 Swiggy</a>
+    <a href="#" class="order-btn">📦 Zomato</a>
+    <a href="#" class="order-btn">📞 Call to Order</a>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header fade-in">
+    <p class="section-eyebrow">What Guests Say</p>
+    <h2 class="section-title">Don't take our word <em>for it</em></h2>
+  </div>
+
+  <div class="reviews-aggregate fade-in">
+    <div class="agg-score">
+      <div class="big">4.8</div>
+      <div class="stars">★★★★★</div>
+      <div class="cnt">Based on 847 reviews</div>
+    </div>
+    <div class="agg-bars">
+      <div class="agg-bar-row">5★ <div class="agg-bar-track"><div class="agg-bar-fill" style="width:78%"></div></div> 78%</div>
+      <div class="agg-bar-row">4★ <div class="agg-bar-track"><div class="agg-bar-fill" style="width:16%"></div></div> 16%</div>
+      <div class="agg-bar-row">3★ <div class="agg-bar-track"><div class="agg-bar-fill" style="width:4%"></div></div> 4%</div>
+      <div class="agg-bar-row">2★ <div class="agg-bar-track"><div class="agg-bar-fill" style="width:1%"></div></div> 1%</div>
+      <div class="agg-bar-row">1★ <div class="agg-bar-track"><div class="agg-bar-fill" style="width:1%"></div></div> 1%</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid fade-in">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar">PR</div>
+        <div>
+          <div class="reviewer-name">Priya Raghavan</div>
+          <div class="reviewer-meta">Chennai · 12 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★★</div>
+      </div>
+      <p class="review-text">The dum biryani is absolutely spectacular — you can taste the 8 hours of love that went into it. Visited for my parents' anniversary and the staff made it incredibly special without us even asking. Will be back every month.</p>
+      <div class="review-platform">🟢 Google · 2 weeks ago</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background: #C0392B; color: white;">AK</div>
+        <div>
+          <div class="reviewer-name">Arjun Krishnaswamy</div>
+          <div class="reviewer-meta">Bangalore · 5 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★★</div>
+      </div>
+      <p class="review-text">As someone with dietary restrictions, I was nervous — but the team was unbelievably accommodating. They adjusted three dishes for me with zero fuss. Dal makhani is now officially my comfort food reference point.</p>
+      <div class="review-platform">🔴 Zomato · 1 month ago</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background: #1565C0; color: white;">SM</div>
+        <div>
+          <div class="reviewer-name">Sunita Mehta</div>
+          <div class="reviewer-meta">Hyderabad · 28 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★★</div>
+      </div>
+      <p class="review-text">Hosted our corporate team lunch here for 18 people. Flawless coordination, food arrived hot, and the private room setup was elegant. Chef personally came out to greet us. This is what hospitality looks like.</p>
+      <div class="review-platform">🟢 Google · 3 weeks ago</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background: #2E7D32; color: white;">RV</div>
+        <div>
+          <div class="reviewer-name">Rahul Verma</div>
+          <div class="reviewer-meta">Local Guide · 54 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★☆</div>
+      </div>
+      <p class="review-text">Biryani is 10/10, ambiance is warm, service is great. Slight wait on a Saturday evening, but the manager kept us updated and brought complimentary chaas. That kind of gesture earns loyalty. Recommended for families.</p>
+      <div class="review-platform">🟢 Google · 1 month ago</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background: #7B1FA2; color: white;">NP</div>
+        <div>
+          <div class="reviewer-name">Nisha Pillai</div>
+          <div class="reviewer-meta">Chennai · 9 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★★</div>
+      </div>
+      <p class="review-text">Stumbled in on a Wednesday for the Kids Eat Free special. My son was thrilled and I was genuinely impressed. The cheese kulcha alone is worth the trip. Parking is easy too — huge plus on a weekday lunch.</p>
+      <div class="review-platform">🛵 Swiggy Reviews · 2 months ago</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer-avatar" style="background: #E65100; color: white;">DT</div>
+        <div>
+          <div class="reviewer-name">Deepa Thampi</div>
+          <div class="reviewer-meta">Kanchipuram · 17 reviews</div>
+        </div>
+        <div class="review-stars" style="margin-left: auto;">★★★★★</div>
+      </div>
+      <p class="review-text">The filter coffee and matka kulfi combination at the end of the meal is a must-do ritual now. Simple things done with extraordinary attention. We've been regulars for 7 years and quality has never dipped once.</p>
+      <div class="review-platform">🟢 Google · 3 days ago</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reserve">
+  <div class="reserve-inner">
+    <div class="reserve-info fade-in">
+      <p class="section-eyebrow">Reservations</p>
+      <h2 class="section-title">Secure your <em>table</em></h2>
+      <div class="divider-line"></div>
+      <p class="section-desc">Walk-ins welcome, but we recommend booking ahead — especially on weekends and for groups of 4+. We hold reservations for 15 minutes.</p>
+
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--text-dark);">Opening Hours</h3>
+      <div class="hours-grid">
+        <div class="hours-item">
+          <div class="hours-day">Mon – Thu</div>
+          <div class="hours-time">12PM – 10:30PM</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Fri – Sat</div>
+          <div class="hours-time">11AM – 11:30PM</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Sunday</div>
+          <div class="hours-time">11AM – 10PM</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Public Holidays</div>
+          <div class="hours-time hours-closed">Check via call</div>
+        </div>
+      </div>
+
+      <ul class="contact-list">
+        <li><span class="icon">📞</span> +91 98765 43210</li>
+        <li><span class="icon">📍</span> 42, Gandhi Nagar Main Road, Kanchipuram – 631 502</li>
+        <li><span class="icon">📧</span> hello@xyzrestaurant.in</li>
+        <li><span class="icon">💬</span> WhatsApp us at +91 98765 43210</li>
+      </ul>
+    </div>
+
+    <div class="reserve-form fade-in">
+      <h3>Book a Table</h3>
+      <p class="form-sub">Fill in the details and we'll confirm your reservation within 30 minutes via WhatsApp or call.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="res-name" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="res-phone" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="res-date" required>
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <select id="res-time" required>
+            <option value="">Select time slot</option>
+            <option>12:00 PM – Lunch</option>
+            <option>1:00 PM – Lunch</option>
+            <option>2:00 PM – Lunch</option>
+            <option>7:00 PM – Dinner</option>
+            <option>7:30 PM – Dinner</option>
+            <option>8:00 PM – Dinner</option>
+            <option>8:30 PM – Dinner</option>
+            <option>9:00 PM – Dinner</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <select id="res-guests" required>
+            <option value="">Select</option>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3 People</option>
+            <option>4 People</option>
+            <option>5–8 People</option>
+            <option>9–15 People (group)</option>
+            <option>16+ (event booking)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Occasion</label>
+          <select id="res-occasion">
+            <option value="">None / Regular visit</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Business Lunch</option>
+            <option>Date Night</option>
+            <option>Family Gathering</option>
+            <option>Engagement</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Special Requests</label>
+          <textarea id="res-notes" placeholder="Dietary needs, seating preferences, cake arrangement, high chair needed..."></textarea>
+        </div>
+      </div>
+      <button class="form-btn" onclick="submitReservation()">Confirm Reservation</button>
+      <p class="form-note">No credit card required · Free cancellation up to 2 hours before</p>
+      <div class="form-success" id="form-success">
+        🎉 Request received! We'll confirm your table within 30 minutes on WhatsApp.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section id="find-us">
+  <div class="findus-inner">
+    <div class="map-container fade-in">
+      <div class="map-pin">📍</div>
+      <div class="map-placeholder-text">
+        <h4>XYZ Restaurant</h4>
+        <p>42, Gandhi Nagar Main Road<br>Kanchipuram – 631 502</p>
+        <a href="https://maps.google.com/?q=Kanchipuram" target="_blank" rel="noopener" class="map-directions-btn">Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="fade-in">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">We're easy <em>to find</em></h2>
+      <div class="divider-line"></div>
+      <p class="section-desc">Located in the heart of Gandhi Nagar, just 5 minutes from the Kanchipuram bus stand. Look for the gold sign.</p>
+
+      <div class="parking-info" style="margin-top: 1.5rem;">
+        <h4>🚗 Getting Here</h4>
+        <ul>
+          <li>Free parking lot at rear — 30 car capacity</li>
+          <li>Bike parking outside main entrance</li>
+          <li>1 min walk from Gandhi Nagar bus stop</li>
+          <li>Auto & cab drop: tell them "XYZ Restaurant, Gandhi Nagar Main Road"</li>
+          <li>Nearest landmark: opposite Saraswathi Medical Centre</li>
+        </ul>
+      </div>
+
+      <div class="parking-info" style="margin-top: 1.5rem;">
+        <h4>🎂 Private Events</h4>
+        <ul>
+          <li>Private dining room — up to 25 guests</li>
+          <li>Full hall for 50–80 guests (bookings only)</li>
+          <li>Custom menus for birthdays, anniversaries, corporate events</li>
+          <li>AV setup, decorations arrangement possible</li>
+        </ul>
+      </div>
+
+      <a href="tel:+919876543210" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Call Us Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">XYZ <span>Restaurant</span></span>
+      <p>Serving the community since 2008 with authentic flavours, honest ingredients, and warm hospitality. A meal here is a memory made.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Full Menu</a></li>
+        <li><a href="#specials">Daily Specials</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+        <li><a href="#find-us">Find Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Dining</h4>
+      <ul>
+        <li>Dine-in</li>
+        <li>Takeaway</li>
+        <li>Home Delivery</li>
+        <li>Private Dining</li>
+        <li>Corporate Lunch</li>
+        <li>Event Catering</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@xyzrestaurant.in">hello@xyzrestaurant.in</a></li>
+        <li>42, Gandhi Nagar Main Road</li>
+        <li>Kanchipuram – 631 502</li>
+        <li>Tamil Nadu, India</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="footer-bottom">
+    <p>© 2025 XYZ Restaurant. All rights reserved. FSSAI Lic. No. 12345678901234</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING ACTION BUTTONS -->
+<div class="float-actions">
+  <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20reserve%20a%20table" target="_blank" class="float-btn float-whatsapp">
+    💬 <span class="label">WhatsApp</span>
+  </a>
+  <a href="tel:+919876543210" class="float-btn float-call">
+    📞 <span class="label">Call Us</span>
+  </a>
+</div>
+
+<script>
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // ── MENU TABS ──
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const sections = ['starters','mains','breads','desserts','drinks'];
+    sections.forEach(s => {
+      const el = document.getElementById('tab-' + s);
+      if (el) el.classList.toggle('menu-section-hidden', s !== tab);
+    });
+
+    activeFilter = 'all';
+    document.querySelectorAll('.diet-filter').forEach(f => f.classList.remove('active'));
+    document.querySelectorAll('.diet-filter[data-filter="all"]').forEach(f => f.classList.add('active'));
+  }
+
+  // ── DIETARY FILTER ──
+  let activeFilter = 'all';
+  function filterDiet(filter, btn) {
+    activeFilter = filter;
+    document.querySelectorAll('.diet-filter').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+
+    const visibleTab = document.querySelector('.menu-grid:not(.menu-section-hidden)');
+    if (!visibleTab) return;
+
+    visibleTab.querySelectorAll('.menu-card').forEach(card => {
+      if (filter === 'all') {
+        card.style.display = 'flex';
+      } else {
+        const tags = (card.dataset.tags || '').split(' ');
+        card.style.display = tags.includes(filter) ? 'flex' : 'none';
+      }
+    });
+  }
+
+  // ── RESERVATION FORM ──
+  function submitReservation() {
+    const name = document.getElementById('res-name').value.trim();
+    const phone = document.getElementById('res-phone').value.trim();
+    const date = document.getElementById('res-date').value;
+    const time = document.getElementById('res-time').value;
+    const guests = document.getElementById('res-guests').value;
+
+    if (!name || !phone || !date || !time || !guests) {
+      alert('Please fill in all required fields (marked with *).');
+      return;
+    }
+
+    document.getElementById('form-success').style.display = 'block';
+    document.querySelector('.form-btn').textContent = '✓ Reservation Sent!';
+    document.querySelector('.form-btn').style.background = '#2E7D32';
+    document.querySelector('.form-btn').style.color = 'white';
+    document.querySelector('.form-btn').disabled = true;
+  }
+
+  // ── DATE MIN ──
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('res-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+  });
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── NAV ACTIVE STATE ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--gold)'
+        : 'rgba(255,255,255,0.75)';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
